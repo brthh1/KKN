@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website resmi Dusun Balong, Timbulharjo, Sewon, Bantul — menampilkan profil dusun, UMKM, dan potensi lokal." />
+  <title>Dusun Balong - Timbulharjo, Sewon, Bantul</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: sans-serif; color: #1a1a1a; background: #f5f5f0; }
+    a { color: inherit; text-decoration: none; }
+
+    .nav { background: #fff; border-bottom: 1px solid #e5e5e5; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 99; }
+    .nav-logo { font-size: 16px; font-weight: 500; color: #0F6E56; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 14px; color: #666; }
+    .nav-links a:hover { color: #1a1a1a; }
+
+    .hero { background: linear-gradient(160deg, #E1F5EE 0%, #9FE1CB 100%); padding: 4rem 2rem; text-align: center; }
+    .hero-badge { display: inline-block; background: #085041; color: #9FE1CB; font-size: 12px; padding: 4px 14px; border-radius: 20px; margin-bottom: 1rem; }
+    .hero h1 { font-size: 32px; font-weight: 500; color: #085041; margin-bottom: 0.5rem; }
+    .hero p { font-size: 16px; color: #0F6E56; max-width: 480px; margin: 0 auto 1.5rem; line-height: 1.7; }
+    .hero-stats { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 500; color: #085041; }
+    .stat-label { font-size: 13px; color: #0F6E56; }
+
+    .section { padding: 3rem 2rem; max-width: 760px; margin: 0 auto; }
+    .section-title { font-size: 20px; font-weight: 500; margin-bottom: 0.25rem; }
+    .section-sub { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+    .divider { height: 1px; background: #e5e5e5; max-width: 760px; margin: 0 auto; }
+
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .about-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; }
+    .about-card i { font-size: 22px; color: #0F6E56; margin-bottom: 8px; display: block; }
+    .about-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .about-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    .umkm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .umkm-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
+    .umkm-img { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; font-size: 40px; background: #E1F5EE; }
+    .umkm-body { padding: 0.75rem 1rem; }
+    .umkm-tag { font-size: 11px; background: #E1F5EE; color: #0F6E56; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 6px; }
+    .umkm-body h3 { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .umkm-body p { font-size: 12px; color: #666; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; background: #0F6E56; color: #E1F5EE; padding: 5px 12px; border-radius: 20px; }
+
+    .potensi-list { display: flex; flex-direction: column; gap: 10px; }
+    .potensi-item { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+    .potensi-icon { font-size: 22px; color: #1D9E75; flex-shrink: 0; margin-top: 2px; }
+    .potensi-item h3 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .potensi-item p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    .galeri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .galeri-item { background: #f0f0eb; border-radius: 8px; height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .galeri-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .galeri-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .galeri-placeholder i { font-size: 28px; color: #999; }
+    .galeri-placeholder span { font-size: 12px; color: #999; }
+
+    .kontak-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1.5rem; }
+    .kontak-row { display: flex; align-items: center; gap: 12px; padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0; }
+    .kontak-row:last-child { border-bottom: none; }
+    .kontak-row i { font-size: 18px; color: #0F6E56; width: 24px; }
+    .kontak-label { font-size: 13px; color: #999; }
+    .kontak-val { font-size: 14px; font-weight: 500; }
+
+    footer { text-align: center; padding: 2rem; font-size: 13px; color: #999; border-top: 1px solid #e5e5e5; background: #fff; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo"><i class="ti ti-home"></i> Dusun Balong</span>
+  <div class="nav-links">
+    <a href="#tentang">Tentang</a>
+    <a href="#umkm">UMKM</a>
+    <a href="#potensi">Potensi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">ꦣꦸꦱꦸꦤ꧀ꦧꦭꦺꦴꦁ · Sewon, Bantul</div>
+  <h1>Dusun Balong</h1>
+  <p>Dusun kecil dengan semangat besar — kaya industri kreatif, alam asri, dan warga yang ramah.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">Timbulharjo</div><div class="stat-label">Kalurahan</div></div>
+    <div class="stat"><div class="stat-num">Sewon</div><div class="stat-label">Kapanewon</div></div>
+    <div class="stat"><div class="stat-num">Bantul</div><div class="stat-label">Kabupaten</div></div>
+  </div>
+</div>
+
+<div class="section" id="tentang">
+  <div class="section-title">Tentang Dusun</div>
+  <div class="section-sub">Sekilas info Dusun Balong</div>
+  <div class="about-grid">
+    <div class="about-card">
+      <i class="ti ti-map-pin"></i>
+      <h3>Lokasi</h3>
+      <p>Timbulharjo, Sewon, Bantul, DIY — wilayah selatan Kota Yogyakarta</p>
+    </div>
+    <div class="about-card">
+      <i class="ti ti-users"></i>
+      <h3>Warga</h3>
+      <p>Masyarakat yang ramah dan guyub, dikenal aktif dalam kegiatan sosial</p>
+    </div>
+    <div class="about-card">
+      <i class="ti ti-tools"></i>
+      <h3>Industri Kreatif</h3>
+      <p>Banyak industri kreatif dan pelaku UMKM aktif di dusun ini</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" id="umkm">
+  <div class="section-title">UMKM & Industri Kreatif</div>
+  <div class="section-sub">Produk unggulan warga Dusun Balong — ganti emoji/foto & kontak sesuai data lapangan</div>
+  <div class="umkm-grid">
+
+    <div class="umkm-card">
+      <div class="umkm-img">🧶</div>
+      <div class="umkm-body">
+        <span class="umkm-tag">Kerajinan</span>
+        <h3>Nama Produk 1</h3>
+        <p>Deskripsi singkat produk. Isi sesuai data warga.</p>
+        <a class="wa-btn" href="https://wa.me/628xxxxxxxxxx"><i class="ti ti-brand-whatsapp"></i> Hubungi</a>
+      </div>
+    </div>
+
+    <div class="umkm-card">
+      <div class="umkm-img">🍃</div>
+      <div class="umkm-body">
+        <span class="umkm-tag">Kuliner</span>
+        <h3>Nama Produk 2</h3>
+        <p>Deskripsi singkat produk. Isi sesuai data warga.</p>
+        <a class="wa-btn" href="https://wa.me/628xxxxxxxxxx"><i class="ti ti-brand-whatsapp"></i> Hubungi</a>
+      </div>
+    </div>
+
+    <div class="umkm-card">
+      <div class="umkm-img">🪴</div>
+      <div class="umkm-body">
+        <span class="umkm-tag">Pertanian</span>
+        <h3>Nama Produk 3</h3>
+        <p>Deskripsi singkat produk. Isi sesuai data warga.</p>
+        <a class="wa-btn" href="https://wa.me/628xxxxxxxxxx"><i class="ti ti-brand-whatsapp"></i> Hubungi</a>
+      </div>
+    </div>
+
+    <div class="umkm-card">
+      <div class="umkm-img">🎨</div>
+      <div class="umkm-body">
+        <span class="umkm-tag">Seni</span>
+        <h3>Nama Produk 4</h3>
+        <p>Deskripsi singkat produk. Isi sesuai data warga.</p>
+        <a class="wa-btn" href="https://wa.me/628xxxxxxxxxx"><i class="ti ti-brand-whatsapp"></i> Hubungi</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" id="potensi">
+  <div class="section-title">Potensi Dusun</div>
+  <div class="section-sub">Kekayaan alam dan budaya Dusun Balong</div>
+  <div class="potensi-list">
+    <div class="potensi-item">
+      <i class="ti ti-building-factory-2 potensi-icon"></i>
+      <div>
+        <h3>Industri Kreatif Lokal</h3>
+        <p>Banyak warga yang aktif dalam industri kreatif — dari kerajinan tangan, kuliner, hingga produk seni — yang siap dipasarkan lebih luas secara digital.</p>
+      </div>
+    </div>
+    <div class="potensi-item">
+      <i class="ti ti-plant-2 potensi-icon"></i>
+      <div>
+        <h3>Lingkungan Asri</h3>
+        <p>Suasana pedesaan yang sejuk dan asri menjadi daya tarik tersendiri, cocok untuk wisata edukasi dan agrowisata berbasis komunitas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" id="galeri">
+  <div class="section-title">Galeri Kegiatan KKN</div>
+  <div class="section-sub">Ganti placeholder di bawah dengan tag img sesuai foto asli kegiatan</div>
+  <div class="galeri-grid">
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 1</span></div></div>
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 2</span></div></div>
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 3</span></div></div>
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 4</span></div></div>
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 5</span></div></div>
+    <div class="galeri-item"><div class="galeri-placeholder"><i class="ti ti-photo"></i><span>Foto 6</span></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" id="kontak">
+  <div class="section-title">Kontak Dusun</div>
+  <div class="section-sub">Hubungi perangkat dusun untuk informasi lebih lanjut</div>
+  <div class="kontak-card">
+    <div class="kontak-row">
+      <i class="ti ti-user"></i>
+      <div><div class="kontak-label">Kepala Dusun</div><div class="kontak-val">Nama Kepala Dusun</div></div>
+    </div>
+    <div class="kontak-row">
+      <i class="ti ti-brand-whatsapp"></i>
+      <div><div class="kontak-label">WhatsApp</div><div class="kontak-val">+62 8xx-xxxx-xxxx</div></div>
+    </div>
+    <div class="kontak-row">
+      <i class="ti ti-map-pin"></i>
+      <div><div class="kontak-label">Alamat</div><div class="kontak-val">Dusun Balong, Timbulharjo, Sewon, Bantul, DIY 55185</div></div>
+    </div>
+    <div class="kontak-row">
+      <i class="ti ti-clock"></i>
+      <div><div class="kontak-label">Jam Layanan</div><div class="kontak-val">Senin – Jumat, 08.00 – 15.00 WIB</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Dusun Balong, Timbulharjo, Sewon, Bantul · Dibuat oleh Mahasiswa KKN UPN "Veteran" Yogyakarta
+</footer>
+
+</body>
+</html>
